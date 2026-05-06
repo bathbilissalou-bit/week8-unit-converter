@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kilometers and Miles Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      width: 360px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 10px;
+      color: #222;
+    }
+    p {
+      color: #555;
+      font-size: 14px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #111;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Unit Converter</h1>
+    <p>Convert between kilometers and miles.</p>
+
+    <input type="number" id="numberInput" placeholder="Enter a number" />
+
+    <select id="conversionDirection">
+      <option value="kmToMiles">Kilometers to Miles</option>
+      <option value="milesToKm">Miles to Kilometers</option>
+    </select>
+
+    <button onclick="convertUnit()">Convert</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function convertUnit() {
+      const input = document.getElementById("numberInput").value;
+      const direction = document.getElementById("conversionDirection").value;
+      const resultDiv = document.getElementById("result");
+
+      if (input === "") {
+        resultDiv.textContent = "Please enter a number.";
+        return;
+      }
+
+      const number = parseFloat(input);
+      let result;
+
+      if (direction === "kmToMiles") {
+        const miles = number * 0.621371;
+        result = number + " kilometers = " + miles.toFixed(2) + " miles";
+      } else {
+        const kilometers = number * 1.60934;
+        result = number + " miles = " + kilometers.toFixed(2) + " kilometers";
+      }
+
+      resultDiv.textContent = result;
+    }
+  </script>
+</body>
+</html>
